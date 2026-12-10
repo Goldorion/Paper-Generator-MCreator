@@ -1,6 +1,6 @@
 <#--
  # This file is part of Paper-Generator-MCreator.
- # Copyright (C) 2020-2025, Goldorion, opensource contributors
+ # Copyright (C) 2020-2026, Goldorion, opensource contributors
  #
  # Paper-Generator-MCreator is free software: you can redistribute it and/or modify
  # it under the terms of the GNU Lesser General Public License as published by
@@ -23,7 +23,7 @@ public class ${name} {
 
 	public static LiteralCommandNode<CommandSourceStack> register() {
 		return Commands.literal("${data.commandName}")
-			<#if data.permissionLevel != "No requirement">.requires(s -> s.getSender().hasPermission("${data.commandName}.use"))</#if>
+			.requires(s -> s.getSender().hasPermission("${data.permission}"))
 			${argscode}
 		.build();
 	}

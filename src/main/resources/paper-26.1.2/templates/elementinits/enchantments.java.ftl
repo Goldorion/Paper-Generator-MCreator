@@ -43,7 +43,7 @@ public class ${JavaModName}Enchantments {
 								.weight(${enchantment.weight})
 								.minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(1, 10))
 								.maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(6, 10))
-								.activeSlots(${generator.map(enchantment.supportedSlots, "equipmentslots")})
+								.activeSlots(${enchantment.supportedSlots.getMappedValue(0)})
 				);
 			</#list>
 		}));
