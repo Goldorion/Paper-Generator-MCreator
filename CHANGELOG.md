@@ -1,6 +1,8 @@
 # Changelog
 
 ## Next release
+- Added support for Bukkit UI
+- Added support for local and global session scopes for blockstate, entity, itemstack, logic, number and string variable types
 - [Bugfix] Custom commands using a permission level caused a build error
 
 ## 1.3
