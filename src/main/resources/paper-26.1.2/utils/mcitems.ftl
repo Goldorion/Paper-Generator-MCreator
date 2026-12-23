@@ -30,6 +30,10 @@
 	</#if>
 </#function>
 
+<#function mappedMCItemToItemType mappedBlock amount=1>
+	<#return mappedBlock.getMappedValue()?replace("Material.", "ItemType.")>
+</#function>
+
 <#function mappedElementToRegistryEntry mappedElement>
 	<#return JavaModName + generator.isBlock(mappedElement)?then("Blocks", "Items") + "."
 	+ generator.getRegistryNameFromFullName(mappedElement)?upper_case + transformExtension(mappedElement)?upper_case>

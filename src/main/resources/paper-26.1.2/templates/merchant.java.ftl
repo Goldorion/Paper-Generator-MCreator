@@ -32,7 +32,7 @@ public class ${name}Merchant {
 		</#list>
 		merchant.setRecipes(recipes);
 
-		return MenuType.MERCHANT.builder().merchant(merchant).title("${data.title}");
+		return MenuType.MERCHANT.builder().merchant(merchant).title(Component.text("${data.title}"));
 	}
 }
 <#-- @formatter:on -->
