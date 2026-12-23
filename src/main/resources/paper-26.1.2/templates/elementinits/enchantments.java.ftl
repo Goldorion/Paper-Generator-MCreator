@@ -63,7 +63,7 @@ public class ${JavaModName}Enchantments {
         return TypedKey.create(RegistryKey.ITEM, item.key());
     }
 
-    private static TypedKey<Enchantment> typedEnchantment(String enchantment)
+    private static TypedKey<Enchantment> typedEnchantment(String enchantment) {
         return TypedKey.create(RegistryKey.ENCHANTMENT, enchantment);
     }
 
