@@ -1,12 +1,13 @@
 {
   "id": "generator-paper-${minecraftVersion}",
-  "supportedversions": [${supportedVersion}],
+  "supportedversions": [${supportedVersion}, 202600399999],
   "info": {
     "name": "Minecraft Paper ${minecraftVersion} Generator",
     "version": "${pluginVersion}",
     "description": "A Paper Generator",
     "author": "Goldorion",
     "credits": "Thank you to all contributors and supporters on Ko-fi",
+    "dependencies": [ "bukkit-ui" ],
     "updateJSONURL": "https://raw.githubusercontent.com/Goldorion/Paper-Generator-MCreator/${minecraftVersion}/update.json",
     "pluginPageID": 120235
   }
