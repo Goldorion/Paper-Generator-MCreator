@@ -12,7 +12,16 @@ website: ${settings.getWebsiteURL()}
 api-version: 26.1
 
 commands:
-  <#list w.getElementsOfType("command") as command>
-  ${command.getGeneratableElement().commandName}:
-    permission: ${command.getGeneratableElement().commandName}.use
+  <#list types.papercommands as command>
+  ${command.commandName}:
+  <#if command.description?has_content>
+    description: "${command.description}"
+  </#if>
+  <#if command.usage?has_content>
+    usage: "${command.usage}"
+  </#if>
+    permission: ${command.permission}
+  <#if command.permissionMessage?has_content>
+    permission-message: "${command.permissionMessage}"
+  </#if>
   </#list>

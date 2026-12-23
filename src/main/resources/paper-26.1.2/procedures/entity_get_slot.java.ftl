@@ -1,1 +1,1 @@
-/*@ItemStack*/(${input$entity} instanceof Player _player ? _player.getInventory().getItem(${opt.toInt(input$slotid)}) : ItemStack.empty())
+/*@ItemStack*/(${input$entity} instanceof Player _player${cbi} ? _player${cbi}.getInventory().getItem(${opt.toInt(input$slotid)}) : ItemStack.empty())

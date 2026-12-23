@@ -15,6 +15,7 @@
  # along with Paper-Generator-MCreator.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <#include "../mcitems.ftl">
+
 <#-- @formatter:off -->
 package ${package}.init;
 
@@ -27,8 +28,9 @@ public class ${JavaModName}Enchantments {
 
 	public static void register(LifecycleEventManager<BootstrapContext> lifecycle) {
 		lifecycle.registerEventHandler(RegistryEvents.ENCHANTMENT.compose().newHandler(event -> {
-			<#list enchantments as enchantment>
+			<#list types.paperenchantments as enchantment>
 			    <#assign supportedItems = enchantment.supportedItems>
+			    <#assign incompatibleEnchantments = w.filterBrokenReferences(enchantment.incompatibleEnchantments)>
 				event.registry().register(EnchantmentKeys.create(Key.key("${modid}:${enchantment.getModElement().getRegistryName()}")),
 						b -> b.description(Component.text("${enchantment.name}"))
 								.supportedItems(
@@ -38,12 +40,20 @@ public class ${JavaModName}Enchantments {
 								        RegistrySet.keySet(RegistryKey.ITEM,<#list supportedItems as item>typedItem(${mappedMCItemToItemType(item)})<#sep>,</#list>)
 								    </#if>
 								)
+								<#if incompatibleEnchantments?has_content>
+								.exclusiveWith(
+								    <#list incompatibleEnchantments as incompatibleEnchantment>
+								    RegistrySet.keySet(RegistryKey.ENCHANTMENT, typedEnchantment(
+								            ${generator.map(incompatibleEnchantment.getUnmappedValue(), "enchantments", 1)}))<#sep>,
+                                    </#list>
+								)
+								</#if>
 								.anvilCost(${enchantment.anvilCost})
 								.maxLevel(${enchantment.maxLevel})
 								.weight(${enchantment.weight})
-								.minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(1, 10))
-								.maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(6, 10))
-								.activeSlots(${generator.map(enchantment.supportedSlots, "equipmentslots")})
+								.minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(${enchantment.minBaseCost}, ${enchantment.minAdditionalPerLevelCost}))
+								.maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(${enchantment.maxBaseCost}, ${enchantment.maxAdditionalPerLevelCost}))
+								.activeSlots(${enchantment.supportedSlots.getMappedValue(0)})
 				);
 			</#list>
 		}));
@@ -51,6 +61,10 @@ public class ${JavaModName}Enchantments {
 
     private static TypedKey<ItemType> typedItem(ItemType item) {
         return TypedKey.create(RegistryKey.ITEM, item.key());
+    }
+
+    private static TypedKey<Enchantment> typedEnchantment(String enchantment) {
+        return TypedKey.create(RegistryKey.ENCHANTMENT, enchantment);
     }
 
 	@NotNull

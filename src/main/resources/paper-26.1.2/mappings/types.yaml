@@ -2,6 +2,7 @@ _default: Object
 number: double
 string: String
 boolean: boolean
+logic: boolean
 blockstate: BlockState
 itemstack: ItemStack
 world: World
