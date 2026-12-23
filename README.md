@@ -9,15 +9,17 @@ This project is not official. It is not affiliated with the respective owners an
 **The current targeted Minecraft version is 26.1.2.**
 
 ## Features
-* Commands
-* Enchantments (partial support)
+* Commands (Bukkit UI)
+* Enchantments (Bukkit UI)
+* Merchants (Bukkit UI)
 * Procedures (Partial support)
 
 ## Information
-- Make sure you use MCreator 2026.2
+- Make sure you use MCreator 2026.3
+- Bukkit UI plugin is now mandatory
 - Back up your workspace before updating to a newer version of the plugin.
 - Plugins also require [Paper](https://papermc.io/downloads/paper) to function properly.
-- 
+
 ## Credits/License
 Dev - [Goldorion](https://github.com/Goldorion)
 
