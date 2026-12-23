@@ -12,7 +12,7 @@
 
 <#function mappedMCItemToItemStackCode mappedBlock amount=1>
 	<#if mappedBlock?starts_with("/*@ItemStack*/")>
-		<#return mappedBlock?replace("/*@ItemStack*/", "")>
+		<#return "new ItemStack(" + mappedBlock?replace("/*@ItemStack*/", "") + ".getType(), (int)" + amount + ")">
 	<#elseif mappedBlock?contains("/*@?*/")>
 		<#assign outputs = mappedBlock?keep_after("/*@?*/")?keep_before_last(")")>
 		<#return mappedBlock?keep_before("/*@?*/") + "?" + mappedMCItemToItemStackCode(outputs?keep_before("/*@:*/"), amount)

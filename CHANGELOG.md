@@ -19,6 +19,8 @@
   cooldown of player
 - Added misc procedure blocks: Print text, Print in console
 - [Bugfix] Custom commands using a permission level caused a build error
+- [Bugfix #1] Improve handling of itemstacks
+- [Bugfix #1] Some combinations of procedure blocks could cause a build error
 
 ## 1.3
 - Updated to MCreator 2026.2
